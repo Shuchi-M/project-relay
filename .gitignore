@@ -1,0 +1,19 @@
+# Virtual environment 
+.venv/
+
+# Python cache files 
+__pycache__/
+*.pyc
+
+# Secrets: API keys live here, never commit this
+.env
+
+# Local database and logs
+*.db
+logs/
+
+# macOS system files
+.DS_Store
+
+# Editor settings 
+.vscode/
