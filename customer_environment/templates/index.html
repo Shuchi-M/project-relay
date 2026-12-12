@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Acme Corp - HR Onboarding Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #e8e8e8; margin: 0; }
+    .header { background: #1f3a5f; color: #fff; padding: 12px 20px; }
+    .container { max-width: 800px; margin: 20px auto; background: #fff; padding: 20px; border: 1px solid #999; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select { width: 300px; padding: 4px; }
+    button { margin-top: 15px; padding: 6px 16px; }
+    .message { background: #dff0d8; border: 1px solid #3c763d; padding: 8px; margin-bottom: 15px; }
+    .error { background: #f2dede; border: 1px solid #a94442; padding: 8px; margin-bottom: 15px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #999; padding: 6px; text-align: left; }
+    th { background: #d0d0d0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Acme Corp HR Onboarding Portal</h1>
+  </div>
+
+  <div class="container">
+    {% if message %}
+      <div class="message" id="status-message">{{ message }}</div>
+    {% endif %}
+    {% if error %}
+      <div class="error" id="error-message">{{ error }}</div>
+    {% endif %}
+
+    <h2>Register New Employee</h2>
+    <form method="post" action="/register">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="department">Department</label>
+      <select id="department" name="department" required>
+        <option value="">-- Select department --</option>
+        {% for dept in departments %}
+          <option value="{{ dept }}">{{ dept }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="job_title">Job Title</label>
+      <input type="text" id="job_title" name="job_title" required>
+
+      <button type="submit">Register Employee</button>
+    </form>
+
+    <h2>Registered Employees</h2>
+    {% if employees %}
+      <table id="employee-table">
+        <tr>
+          <th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Job Title</th><th>Registered</th>
+        </tr>
+        {% for emp in employees %}
+          <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.job_title }}</td>
+            <td>{{ emp.created_at }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No employees registered yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
