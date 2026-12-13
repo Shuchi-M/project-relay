@@ -4,14 +4,17 @@ Project Relay entry point: the coordinator.
 Runs the pipeline in order:
     instruction -> interpreter (understand + validate) -> executor (act + verify)
 
-Stops at the first stage that fails, and reports WHICH stage failed and why.
+Stops at the first stage that fails, reports WHICH stage failed and why,
+and logs every run as a structured record.
 """
 
 import json
 import sys
+import time  # NEW
 
 from relay.executor import register_employee
 from relay.interpreter import interpret
+from relay.logger import log_run  # NEW
 
 
 def run(instruction: str, headless: bool = True) -> dict:
@@ -33,7 +36,7 @@ def run(instruction: str, headless: bool = True) -> dict:
         "failed_stage": None if execution.success else "execution",
         "employee": interpretation.employee,
         "message": execution.message,
-        "duration_seconds": execution.duration_seconds,
+        "execution_seconds": execution.duration_seconds,
     }
 
 
@@ -44,5 +47,10 @@ if __name__ == "__main__":
 
     instruction = sys.argv[1]
     print(f"Instruction: {instruction}\n")
+
+    start = time.perf_counter()  # NEW
     result = run(instruction, headless=False)
+    result["total_seconds"] = round(time.perf_counter() - start, 2)  # NEW
+
+    log_run(instruction, result)  # NEW
     print(json.dumps(result, indent=2))
